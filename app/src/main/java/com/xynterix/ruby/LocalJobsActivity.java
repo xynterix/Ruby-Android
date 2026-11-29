@@ -24,6 +24,7 @@ public final class LocalJobsActivity extends AppCompatActivity {
     private EditText titleInput;
     private EditText itemsInput;
     private TextView statusView;
+    private LinearLayout jobListView;
     private long selectedJobId = -1L;
     private volatile boolean workerActive;
 
@@ -70,6 +71,9 @@ public final class LocalJobsActivity extends AppCompatActivity {
         statusView.setTextSize(14);
         statusView.setPadding(0, 12, 0, 0);
         root.addView(statusView, matchWrap());
+        jobListView = new LinearLayout(this);
+        jobListView.setOrientation(LinearLayout.VERTICAL);
+        root.addView(jobListView, matchWrap());
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);
@@ -127,7 +131,8 @@ public final class LocalJobsActivity extends AppCompatActivity {
         }
         if (!workerActive) {
             workerActive = true;
-            executor.execute(() -> processJob(selectedJobId));
+            final long jobIdToRun = selectedJobId;
+            executor.execute(() -> processJob(jobIdToRun));
         }
         refresh();
     }
@@ -170,21 +175,24 @@ public final class LocalJobsActivity extends AppCompatActivity {
 
     private void refresh() {
         List<LocalJobStore.Job> jobs = store.getJobs();
-        StringBuilder text = new StringBuilder("Recent jobs (tap to select):\n");
-        if (jobs.isEmpty()) text.append("No jobs yet.");
+        statusView.setText(jobs.isEmpty() ? "No jobs yet." : "Recent jobs — tap a job to select it:");
+        jobListView.removeAllViews();
         for (LocalJobStore.Job job : jobs) {
-            text.append("\n#").append(job.id).append("  ").append(job.title)
-                    .append("\n").append(job.status).append(" — ")
-                    .append(job.processed).append("/").append(job.total)
-                    .append(" items\nUpdated: ").append(job.updatedAt).append("\n");
-        }
-        statusView.setText(text.toString());
-        statusView.setOnClickListener(v -> {
-            if (!jobs.isEmpty()) {
-                selectedJobId = jobs.get(0).id;
+            TextView entry = new TextView(this);
+            entry.setText("#" + job.id + "  " + job.title + "\n" + job.status + " — "
+                    + job.processed + "/" + job.total + " items\nUpdated: " + job.updatedAt);
+            entry.setTextSize(14);
+            entry.setPadding(12, 12, 12, 12);
+            entry.setBackgroundColor(job.id == selectedJobId ? 0xFFDCEAF5 : 0xFFFFFFFF);
+            LinearLayout.LayoutParams params = matchWrap();
+            params.setMargins(0, 6, 0, 6);
+            jobListView.addView(entry, params);
+            entry.setOnClickListener(v -> {
+                selectedJobId = job.id;
+                refresh();
                 Toast.makeText(this, "Selected job #" + selectedJobId, Toast.LENGTH_SHORT).show();
-            }
-        });
+            });
+        }
     }
 
     @Override protected void onDestroy() {
