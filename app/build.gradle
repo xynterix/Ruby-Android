@@ -13,6 +13,7 @@ def patch = versionProps['VERSION_PATCH'].toInteger()
 // CI builds derive a unique increasing version from the workflow run number
 // without modifying the tracked version.properties file.
 def ciRunNumberText = providers.gradleProperty('rubyCiRunNumber').orNull
+def stableKeystorePath = System.getenv('RUBY_ANDROID_KEYSTORE_FILE')
 if (ciRunNumberText != null) {
     def ciRunNumber = ciRunNumberText.toInteger()
     if (ciRunNumber < 1) {
@@ -38,10 +39,24 @@ android {
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
+    signingConfigs {
+        if (stableKeystorePath) {
+            stableDebug {
+                storeFile file(stableKeystorePath)
+                storePassword System.getenv('RUBY_ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RUBY_ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('RUBY_ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-debug'
+            if (stableKeystorePath) {
+                signingConfig signingConfigs.stableDebug
+            }
         }
         release {
             minifyEnabled false
