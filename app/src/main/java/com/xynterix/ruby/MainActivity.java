@@ -25,5 +25,9 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton resultsButton = findViewById(R.id.openResultsButton);
         resultsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ResultsActivity.class)));
+
+        MaterialButton jobsButton = findViewById(R.id.openJobsButton);
+        jobsButton.setOnClickListener(v ->
+                startActivity(new Intent(this, LocalJobsActivity.class)));
     }
 }
