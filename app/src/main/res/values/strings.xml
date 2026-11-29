@@ -25,6 +25,11 @@
     <string name="results_count">Saved records: %1$d</string>
     <string name="results_help">Records are stored locally in SQLite. Export creates a spreadsheet-friendly CSV copy; it does not replace or clear the database.</string>
     <string name="export_csv">Export all results to CSV</string>
+    <string name="clear_results">Clear all saved results</string>
+    <string name="clear_results_title">Clear saved results?</string>
+    <string name="clear_results_message">This permanently deletes all result records from this device. Export a CSV first if you need a copy.</string>
+    <string name="clear_results_confirm">Clear results</string>
+    <string name="clear_results_done">Deleted %1$d record(s).</string>
     <string name="recent_results">Recent records (up to 30)</string>
     <string name="no_results_yet">No results have been saved yet.</string>
     <string name="export_success">Exported %1$d record(s).</string>
