@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 
-/** Ruby launcher. Configuration is maintained in the dedicated settings screen. */
+/** Ruby launcher. Configuration and local result storage have dedicated screens. */
 public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,5 +17,9 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton settingsButton = findViewById(R.id.openSettingsButton);
         settingsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
+
+        MaterialButton resultsButton = findViewById(R.id.openResultsButton);
+        resultsButton.setOnClickListener(v ->
+                startActivity(new Intent(this, ResultsActivity.class)));
     }
 }
