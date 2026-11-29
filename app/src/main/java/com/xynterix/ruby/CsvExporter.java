@@ -38,7 +38,7 @@ public final class CsvExporter {
             if (i > 0) writer.write(',');
             String value = values[i] == null ? "" : values[i];
             writer.write('"');
-            writer.write(value.replace(""", """"));
+            writer.write(value.replace("\"", "\"\""));
             writer.write('"');
         }
         writer.write("\r\n");
