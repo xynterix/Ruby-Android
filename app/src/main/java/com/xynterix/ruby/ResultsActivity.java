@@ -90,7 +90,7 @@ public class ResultsActivity extends AppCompatActivity {
 
     @Override protected void onDestroy() {
         super.onDestroy();
+        io.execute(database::close);
         io.shutdown();
-        database.close();
     }
 }
