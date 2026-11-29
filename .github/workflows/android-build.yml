@@ -178,6 +178,17 @@ jobs:
             --target "$GITHUB_SHA" --title "$title" --prerelease \
             --notes "Persistently signed debug APK, version $VERSION_NAME, from commit $GITHUB_SHA. Not a production update."
 
+          # Keep only the five newest releases published by this workflow.
+          mapfile -t old_tags < <(
+            gh release list --limit 100 --json tagName,createdAt \
+              --jq 'map(select(.tagName | startswith("ruby-android-v"))) | sort_by(.createdAt) | reverse | .[5:][] | .tagName'
+          )
+          for old_tag in "${old_tags[@]}"; do
+            [[ -n "$old_tag" ]] || continue
+            echo "Removing older release and tag: $old_tag"
+            gh release delete "$old_tag" --yes --cleanup-tag
+          done
+
           release_url="https://github.com/${GH_REPO}/releases/tag/${tag}"
           apk_url="https://github.com/${GH_REPO}/releases/download/${tag}/Ruby-Android-debug.apk"
           {
