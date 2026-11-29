@@ -10,13 +10,9 @@
     <string name="test_connection">Test API connection</string>
     <string name="network_idle">Ready to test the configured endpoint.</string>
     <string name="network_testing">Connecting…</string>
-    <string name="network_failed">Connection failed: %1$s\
-Elapsed: %2$d ms</string>
-    <string name="network_http_result">HTTP %1$d\
-Elapsed: %2$d ms</string>
-    <string name="network_http_error">HTTP %1$d\
-%2$s\
-Elapsed: %3$d ms</string>
+    <string name="network_failed">Connection failed: %1$s — elapsed %2$d ms</string>
+    <string name="network_http_result">HTTP %1$d — elapsed %2$d ms</string>
+    <string name="network_http_error">HTTP %1$d — %2$s — elapsed %3$d ms</string>
     <string name="settings_title">Configuration Settings</string>
     <string name="target_section">Target and number range</string>
     <string name="target_section_hint">Define the service endpoint and the range your authorized workflow is permitted to process.</string>
