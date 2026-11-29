@@ -47,7 +47,7 @@ public final class ResultsDatabase extends SQLiteOpenHelper {
                 "http_status INTEGER NOT NULL DEFAULT 0," +
                 "response_json TEXT NOT NULL DEFAULT '[]'," +
                 "error TEXT," +
-                "created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))");
+                "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
         db.execSQL("CREATE INDEX idx_results_query ON results(query_value)");
         db.execSQL("CREATE INDEX idx_results_created ON results(created_at)");
     }
