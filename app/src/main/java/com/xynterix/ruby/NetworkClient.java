@@ -2,6 +2,8 @@ package com.xynterix.ruby;
 
 import android.net.Uri;
 
+import org.json.JSONTokener;
+
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -31,7 +33,7 @@ public final class NetworkClient {
         }
 
         public boolean isHttpSuccess() {
-            return statusCode >= 200 && statusCode < 400 && error.isEmpty();
+            return statusCode >= 200 && statusCode < 300 && error.isEmpty();
         }
     }
 
@@ -63,6 +65,9 @@ public final class NetworkClient {
             String error = status >= 300 && status < 400
                     ? "The server redirected this request; redirects are not followed."
                     : (status >= 400 ? "The server returned HTTP " + status + "." : "");
+            if (error.isEmpty() && !body.trim().isEmpty()) {
+                error = detectApiError(body);
+            }
             return new CheckResult(status, body, elapsed(started), error);
         } catch (Exception e) {
             String message = e.getMessage();
@@ -70,6 +75,21 @@ public final class NetworkClient {
                     e.getClass().getSimpleName() + (message == null ? "" : ": " + message));
         } finally {
             if (connection != null) connection.disconnect();
+        }
+    }
+
+    /** Returns a message for an API-level JSON error response, or empty for other JSON. */
+    static String detectApiError(String body) {
+        try {
+            JSONTokener tokener = new JSONTokener(body);
+            Object parsed = tokener.nextValue();
+            if (tokener.nextClean() != 0 || !(parsed instanceof org.json.JSONObject)) return "";
+            org.json.JSONObject object = (org.json.JSONObject) parsed;
+            if (!"error".equalsIgnoreCase(object.optString("status", ""))) return "";
+            return object.optString("message",
+                    object.optString("error", "The API reported an error."));
+        } catch (Exception ignored) {
+            return "";
         }
     }
 
