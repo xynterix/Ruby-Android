@@ -1,0 +1,78 @@
+name: '04 - Maintenance - Workflow Run Cleanup'
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 03:17 UTC
+    - cron: '17 3 * * *'
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ruby-workflow-run-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Keep the 3 newest runs per workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Delete older completed workflow runs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const keepCount = 3;
+            const { owner, repo } = context.repo;
+
+            const workflows = await github.paginate(
+              github.rest.actions.listRepoWorkflows,
+              { owner, repo, per_page: 100 }
+            );
+
+            let deleted = 0;
+            let skippedActive = 0;
+
+            for (const workflow of workflows) {
+              const runs = await github.paginate(
+                github.rest.actions.listWorkflowRuns,
+                { owner, repo, workflow_id: workflow.id, per_page: 100 }
+              );
+
+              // GitHub normally returns newest first; sort explicitly for safety.
+              runs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+              for (let i = keepCount; i < runs.length; i++) {
+                const run = runs[i];
+
+                // Never cancel or delete a run that is still queued or running.
+                if (run.status !== 'completed') {
+                  skippedActive++;
+                  continue;
+                }
+
+                await github.rest.actions.deleteWorkflowRun({
+                  owner,
+                  repo,
+                  run_id: run.id
+                });
+
+                deleted++;
+                core.info(`Deleted old run ${run.id} (${workflow.name}) created ${run.created_at}`);
+              }
+
+              core.info(`${workflow.name}: found ${runs.length} runs; retaining the 3 newest`);
+            }
+
+            core.summary
+              .addHeading('Workflow run cleanup')
+              .addList([
+                `Runs deleted: ${deleted}`,
+                `Older active/queued runs preserved: ${skippedActive}`,
+                `Retention policy: newest 3 runs per workflow`
+              ])
+              .write();
+
+            core.info(`Cleanup complete. Deleted ${deleted} run(s); preserved ${skippedActive} older active/queued run(s).`);
