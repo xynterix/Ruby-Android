@@ -8,6 +8,8 @@
     <color name="colorSecondary">#FFC107</color>
 
     <color name="colorWhite">#FFFFFF</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSystemBar">#00675B</color>
     <color name="colorBlack">#111111</color>
     <color name="colorGreyLight">#F3EEEE</color>
     <color name="colorGrey">#BDBDBD</color>
