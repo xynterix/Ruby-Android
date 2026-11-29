@@ -7,6 +7,8 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,6 +43,13 @@ public class ResultsActivity extends AppCompatActivity {
         createCsv = registerForActivityResult(new ActivityResultContracts.CreateDocument("text/csv"),
                 this::exportToUri);
         exportButton.setOnClickListener(v -> createCsv.launch("ruby_results.csv"));
+        MaterialButton clearButton = findViewById(R.id.clearResultsButton);
+        clearButton.setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setTitle(R.string.clear_results_title)
+                .setMessage(R.string.clear_results_message)
+                .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
+                .setPositiveButton(R.string.clear_results_confirm, (dialog, which) -> clearResults())
+                .show());
         refresh();
     }
 
@@ -57,13 +66,30 @@ public class ResultsActivity extends AppCompatActivity {
                     preview.append(row.queryValue)
                             .append("  ·  HTTP ").append(row.httpStatus);
                     if (!row.error.isEmpty()) preview.append("  ·  ").append(row.error);
-                    preview.append('\n').append(row.createdAt).append("\n\n");
+                    preview.append('\n').append(row.createdAt);
+                    if (row.responseJson != null && !row.responseJson.trim().isEmpty()
+                            && !"[]".equals(row.responseJson)) {
+                        preview.append("\n").append(row.responseJson);
+                    }
+                    preview.append("\n\n");
                 }
             }
             runOnUiThread(() -> {
                 countView.setText(getString(R.string.results_count, count));
                 previewView.setText(preview.toString());
                 exportButton.setEnabled(count > 0);
+                findViewById(R.id.clearResultsButton).setEnabled(count > 0);
+            });
+        });
+    }
+
+    private void clearResults() {
+        io.execute(() -> {
+            int deleted = database.deleteAllResults();
+            runOnUiThread(() -> {
+                Toast.makeText(this, getString(R.string.clear_results_done, deleted),
+                        Toast.LENGTH_LONG).show();
+                refresh();
             });
         });
     }
