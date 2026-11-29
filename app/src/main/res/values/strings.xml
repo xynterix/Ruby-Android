@@ -6,8 +6,12 @@
     <string name="open_results">Saved Results</string>
     <string name="open_network">Network / API Test</string>
     <string name="network_title">Network Diagnostics</string>
-    <string name="network_help">Test a single GET request to the configured base URL. This checks connectivity and saves the HTTP status and bounded response preview to the local results database. It does not process number ranges.</string>
+    <string name="network_help">Test connectivity or submit one manually entered identifier using the query parameter. JSON responses are saved in SQLite. This screen does not process ranges or bulk lists.</string>
     <string name="test_connection">Test API connection</string>
+    <string name="single_lookup_title">Single-record API lookup</string>
+    <string name="lookup_number_label">Number / identifier (5–20 digits)</string>
+    <string name="lookup_one">Look up one record</string>
+    <string name="lookup_number_required">Enter one number to continue.</string>
     <string name="network_idle">Ready to test the configured endpoint.</string>
     <string name="network_testing">Connecting…</string>
     <string name="network_failed">Connection failed: %1$s — elapsed %2$d ms</string>
