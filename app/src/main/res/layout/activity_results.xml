@@ -81,7 +81,7 @@
                         android:layout_marginTop="16dp"
                         android:enabled="false"
                         android:text="@string/export_csv"
-                        app:cornerRadius="12dp" /
+                        app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_export"
                 app:iconTint="@color/colorPrimary"
                 app:iconGravity="textStart" />
