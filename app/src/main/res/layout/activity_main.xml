@@ -61,7 +61,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_settings"
                 app:iconTint="@color/colorWhite"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/openNetworkButton"
@@ -73,7 +73,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_network"
                 app:iconTint="@color/colorPrimary"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/openJobsButton"
@@ -85,7 +85,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_jobs"
                 app:iconTint="@color/colorPrimary"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/openResultsButton"
@@ -97,7 +97,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_results"
                 app:iconTint="@color/colorPrimary"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>
