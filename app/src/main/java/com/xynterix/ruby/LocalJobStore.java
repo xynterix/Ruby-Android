@@ -66,9 +66,6 @@ public final class LocalJobStore extends SQLiteOpenHelper {
 
     /** A process that died while RUNNING is safely resumed from its last checkpoint by user action. */
     public void recoverInterruptedJobs() {
-        ContentValues values = new ContentValues();
-        values.put("status", PAUSED);
-        values.put("updated_at", "CURRENT_TIMESTAMP");
         getWritableDatabase().execSQL(
                 "UPDATE jobs SET status='PAUSED', updated_at=CURRENT_TIMESTAMP WHERE status='RUNNING'");
     }
@@ -154,7 +151,6 @@ public final class LocalJobStore extends SQLiteOpenHelper {
             ContentValues values = new ContentValues();
             values.put("processed", processed);
             values.put("status", status);
-            values.put("updated_at", ""); // overwritten below using SQLite's clock
             db.update("jobs", values, "id=? AND status='RUNNING'", new String[]{Long.toString(id)});
             db.execSQL("UPDATE jobs SET updated_at=CURRENT_TIMESTAMP WHERE id=?", new Object[]{id});
             db.setTransactionSuccessful();
