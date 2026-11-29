@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+**/build/
+
+# Local signing credentials and keys
+/signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Generated APKs
+/app/release/

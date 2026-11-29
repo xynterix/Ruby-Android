@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared Infinity visual palette -->
+    <color name="colorPrimary">#008577</color>
+    <color name="colorPrimaryDark">#00675B</color>
+    <color name="colorPrimaryLight">#33A69B</color>
+    <color name="colorAccent">#D81B60</color>
+    <color name="colorSecondary">#FFC107</color>
+
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorBlack">#111111</color>
+    <color name="colorGreyLight">#F3EEEE</color>
+    <color name="colorGrey">#BDBDBD</color>
+    <color name="colorGreyDark">#757575</color>
+
+    <color name="colorBlue">#03A9F4</color>
+    <color name="colorBlueLight">#B3E5FC</color>
+    <color name="colorBlueDark">#0288D1</color>
+    <color name="colorGreen">#4CAF50</color>
+    <color name="colorGreenLight">#C8E6C9</color>
+    <color name="colorGreenDark">#388E3C</color>
+    <color name="colorRed">#F44336</color>
+    <color name="colorRedLight">#EF9A9A</color>
+    <color name="colorRedDark">#C62828</color>
+    <color name="colorOrange">#FF9800</color>
+    <color name="colorOrangeDark">#EF6C00</color>
+</resources>
