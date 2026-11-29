@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
         settingsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
 
-        MaterialButton resultsButton = findViewById(R.id.openResultsButton);
+        MaterialButton networkButton = findViewById(R.id.openNetworkButton);\n        networkButton.setOnClickListener(v ->\n                startActivity(new Intent(this, NetworkTestActivity.class)));\n\n        MaterialButton resultsButton = findViewById(R.id.openResultsButton);
         resultsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ResultsActivity.class)));
     }
