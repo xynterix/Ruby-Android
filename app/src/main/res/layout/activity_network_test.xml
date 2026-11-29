@@ -58,7 +58,7 @@
                     app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_network"
                 app:iconTint="@color/colorWhite"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -93,7 +93,7 @@
                     app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_search"
                 app:iconTint="@color/colorWhite"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
                 <TextView
                     android:id="@+id/networkStatus"
