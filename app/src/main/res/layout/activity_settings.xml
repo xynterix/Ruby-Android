@@ -194,7 +194,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_save"
                 app:iconTint="@color/colorWhite"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/resetSettingsButton"
@@ -206,7 +206,7 @@
                 app:cornerRadius="12dp" /
                 app:icon="@drawable/ic_action_reset"
                 app:iconTint="@color/colorPrimary"
-                app:iconGravity="textStart">
+                app:iconGravity="textStart" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
