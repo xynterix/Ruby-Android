@@ -1,28 +1,47 @@
-name: Android Build
+name: '01 - Build - Android APK and Download'
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      apk_type:
+        description: APK build type
+        required: true
+        type: choice
+        default: debug
+        options:
+          - debug
+          - debug-download
+      release_name:
+        description: Optional title for a published GitHub Release
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: ruby-android-build-${{ github.ref }}
-  cancel-in-progress: true
+  group: ruby-apk-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    name: Compile Ruby
-    runs-on: ubuntu-latest
+    name: Build APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      version_name: ${{ steps.metadata.outputs.version_name }}
+      version_code: ${{ steps.metadata.outputs.version_code }}
     steps:
-      - name: Checkout
+      - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,19 +52,102 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$ANDROID_HOME"
+          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$sdkmanager"
+          "$sdkmanager" --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Install Android SDK Platform 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build APK with increasing CI version
+        shell: bash
+        env:
+          APK_TYPE: ${{ inputs.apk_type || 'debug' }}
+        run: |
+          set -euo pipefail
+          if [[ "$APK_TYPE" == "debug" || "$APK_TYPE" == "debug-download" ]]; then
+            gradle --no-daemon --stacktrace -PrubyCiRunNumber="$GITHUB_RUN_NUMBER" :app:assembleDebug
+          else
+            echo "::error::Unsupported APK type: $APK_TYPE"
+            exit 1
+          fi
 
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Verify APK and record version
+        id: metadata
+        shell: bash
+        env:
+          APK_TYPE: ${{ inputs.apk_type || 'debug' }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          output=dist/Ruby-Android-debug.apk
+          test -s "$apk"
+          cp "$apk" "$output"
 
-      - name: Upload debug APK
+          aapt="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)"
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          test -n "$aapt" && test -n "$apksigner"
+          "$apksigner" verify --verbose "$output"
+          package_info="$("$aapt" dump badging "$output" | sed -n '1p')"
+          version_name="$(printf '%s\n' "$package_info" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+          version_code="$(printf '%s\n' "$package_info" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")"
+          test -n "$version_name" && test -n "$version_code"
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          {
+            echo "### Ruby Android APK"
+            echo "Version: **$version_name** (versionCode: **$version_code**)"
+            echo ""
+            echo "Build type: **$APK_TYPE**"
+            echo "The APK has been built and signature-verified."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ruby-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: Ruby-Android-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
+          compression-level: 0
+
+  publish:
+    name: Publish direct APK download
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.apk_type == 'debug-download'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Ruby-Android-${{ github.run_number }}-${{ github.run_attempt }}
+          path: dist
+
+      - name: Verify downloaded files
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_NAME: ${{ inputs.release_name }}
+          VERSION_NAME: ${{ needs.build.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          tag="ruby-android-v${VERSION_NAME}-run${GITHUB_RUN_NUMBER}-a${GITHUB_RUN_ATTEMPT}"
+          title="${RELEASE_NAME:-Ruby Android Debug v$VERSION_NAME}"
+          gh release create "$tag" dist/Ruby-Android-debug.apk dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "$title" --prerelease \
+            --notes "Debug-signed test APK, version $VERSION_NAME, from commit $GITHUB_SHA. Not a production update."
