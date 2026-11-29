@@ -7,9 +7,9 @@
         <item name="colorOnPrimary">@color/colorWhite</item>
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorOnSecondary">@color/colorBlack</item>
-        <item name="android:windowBackground">@color/colorWhite</item>
-        <item name="android:navigationBarColor">@color/colorPrimaryDark</item>
-        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:windowBackground">@color/colorGreyLight</item>
+        <item name="android:navigationBarColor">@color/colorSystemBar</item>
+        <item name="android:statusBarColor">@color/colorSystemBar</item>
         <item name="android:textColorPrimary">@color/colorBlack</item>
         <item name="android:textColorSecondary">@color/colorGreyDark</item>
         <item name="buttonStyle">@style/Widget.Ruby.Button</item>
