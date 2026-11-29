@@ -11,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,12 +37,12 @@ public final class LocalJobsActivity extends AppCompatActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(24, 20, 24, 20);
-        root.setBackgroundColor(0xFFF4F6F8);
+        root.setBackgroundColor(ContextCompat.getColor(this, R.color.colorGreyLight));
 
         TextView heading = new TextView(this);
         heading.setText("Local processing jobs");
         heading.setTextSize(24);
-        heading.setTextColor(0xFF18324A);
+        heading.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark));
         root.addView(heading);
 
         TextView help = new TextView(this);
@@ -183,7 +184,8 @@ public final class LocalJobsActivity extends AppCompatActivity {
                     + job.processed + "/" + job.total + " items\nUpdated: " + job.updatedAt);
             entry.setTextSize(14);
             entry.setPadding(12, 12, 12, 12);
-            entry.setBackgroundColor(job.id == selectedJobId ? 0xFFDCEAF5 : 0xFFFFFFFF);
+            entry.setBackgroundColor(ContextCompat.getColor(this,
+                    job.id == selectedJobId ? R.color.colorBlueLight : R.color.colorWhite));
             LinearLayout.LayoutParams params = matchWrap();
             params.setMargins(0, 6, 0, 6);
             jobListView.addView(entry, params);
