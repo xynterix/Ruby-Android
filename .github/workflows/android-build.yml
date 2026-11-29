@@ -13,7 +13,7 @@ on:
         description: APK build type
         required: true
         type: choice
-        default: debug
+        default: debug-download
         options:
           - debug
           - debug-download
@@ -104,6 +104,10 @@ jobs:
             echo ""
             echo "Build type: **$APK_TYPE**"
             echo "The APK has been built and signature-verified."
+            if [[ "$APK_TYPE" == "debug-download" ]]; then
+              echo ""
+              echo "A direct APK download will be published as a GitHub Release asset after verification."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK artifact
@@ -137,7 +141,7 @@ jobs:
           set -euo pipefail
           (cd dist && sha256sum --check SHA256SUMS.txt)
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release with direct APK asset
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -151,3 +155,15 @@ jobs:
           gh release create "$tag" dist/Ruby-Android-debug.apk dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" --title "$title" --prerelease \
             --notes "Debug-signed test APK, version $VERSION_NAME, from commit $GITHUB_SHA. Not a production update."
+
+          release_url="https://github.com/${GH_REPO}/releases/tag/${tag}"
+          apk_url="https://github.com/${GH_REPO}/releases/download/${tag}/Ruby-Android-debug.apk"
+          {
+            echo "### Direct APK download"
+            echo ""
+            echo "[Download Ruby-Android-debug.apk]($apk_url)"
+            echo ""
+            echo "[Open release details]($release_url)"
+            echo ""
+            echo "The APK is a direct `.apk` file, not an artifact ZIP."
+          } >> "$GITHUB_STEP_SUMMARY"
