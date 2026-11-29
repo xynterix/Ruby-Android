@@ -58,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="@string/open_settings"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_settings"
                 app:iconTint="@color/colorWhite"
                 app:iconGravity="textStart" />
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/open_network"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_network"
                 app:iconTint="@color/colorPrimary"
                 app:iconGravity="textStart" />
@@ -82,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Local Processing Jobs"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_jobs"
                 app:iconTint="@color/colorPrimary"
                 app:iconGravity="textStart" />
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/open_results"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_results"
                 app:iconTint="@color/colorPrimary"
                 app:iconGravity="textStart" />
