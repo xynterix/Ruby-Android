@@ -191,7 +191,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/save_settings"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_save"
                 app:iconTint="@color/colorWhite"
                 app:iconGravity="textStart" />
@@ -203,7 +203,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/reset_fields"
-                app:cornerRadius="12dp" /
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_reset"
                 app:iconTint="@color/colorPrimary"
                 app:iconGravity="textStart" />
