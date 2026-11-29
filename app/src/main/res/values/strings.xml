@@ -3,7 +3,20 @@
     <string name="app_name">Ruby</string>
     <string name="foundation_message">Local results database and configuration</string>
     <string name="open_settings">Configuration Settings</string>
-    <string name="open_results">Saved Results</string>\n    <string name="open_network">Network / API Test</string>\n    <string name="network_title">Network Diagnostics</string>\n    <string name="network_help">Test a single GET request to the configured base URL. This checks connectivity and saves the HTTP status and bounded response preview to the local results database. It does not process number ranges.</string>\n    <string name="test_connection">Test API connection</string>\n    <string name="network_idle">Ready to test the configured endpoint.</string>\n    <string name="network_testing">Connecting…</string>\n    <string name="network_failed">Connection failed: %1$s\\nElapsed: %2$d ms</string>\n    <string name="network_http_result">HTTP %1$d\\nElapsed: %2$d ms</string>\n    <string name="network_http_error">HTTP %1$d\\n%2$s\\nElapsed: %3$d ms</string>
+    <string name="open_results">Saved Results</string>
+    <string name="open_network">Network / API Test</string>
+    <string name="network_title">Network Diagnostics</string>
+    <string name="network_help">Test a single GET request to the configured base URL. This checks connectivity and saves the HTTP status and bounded response preview to the local results database. It does not process number ranges.</string>
+    <string name="test_connection">Test API connection</string>
+    <string name="network_idle">Ready to test the configured endpoint.</string>
+    <string name="network_testing">Connecting…</string>
+    <string name="network_failed">Connection failed: %1$s\
+Elapsed: %2$d ms</string>
+    <string name="network_http_result">HTTP %1$d\
+Elapsed: %2$d ms</string>
+    <string name="network_http_error">HTTP %1$d\
+%2$s\
+Elapsed: %3$d ms</string>
     <string name="settings_title">Configuration Settings</string>
     <string name="target_section">Target and number range</string>
     <string name="target_section_hint">Define the service endpoint and the range your authorized workflow is permitted to process.</string>
