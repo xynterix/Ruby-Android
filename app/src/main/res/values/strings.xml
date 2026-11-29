@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ruby</string>
-    <string name="foundation_message">Project foundation is ready</string>
+    <string name="foundation_message">Local results database and configuration</string>
     <string name="open_settings">Configuration Settings</string>
+    <string name="open_results">Saved Results</string>
     <string name="settings_title">Configuration Settings</string>
     <string name="target_section">Target and number range</string>
     <string name="target_section_hint">Define the service endpoint and the range your authorized workflow is permitted to process.</string>
@@ -19,4 +20,13 @@
     <string name="reset_fields">Reset fields to defaults</string>
     <string name="settings_saved">Settings saved on this device.</string>
     <string name="settings_invalid">Check the URL, number range, delay and batch size. Start must not exceed end.</string>
+    <string name="results_title">Saved Results</string>
+    <string name="results_loading">Loading saved results…</string>
+    <string name="results_count">Saved records: %1$d</string>
+    <string name="results_help">Records are stored locally in SQLite. Export creates a spreadsheet-friendly CSV copy; it does not replace or clear the database.</string>
+    <string name="export_csv">Export all results to CSV</string>
+    <string name="recent_results">Recent records (up to 30)</string>
+    <string name="no_results_yet">No results have been saved yet.</string>
+    <string name="export_success">Exported %1$d record(s).</string>
+    <string name="export_failed">Export failed: %1$s</string>
 </resources>
