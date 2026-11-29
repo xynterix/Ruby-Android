@@ -88,6 +88,10 @@ public final class ResultsDatabase extends SQLiteOpenHelper {
                 null);
     }
 
+    public int deleteAllResults() {
+        return getWritableDatabase().delete("results", null, null);
+    }
+
     private ResultRow readRow(Cursor c) {
         return new ResultRow(c.getLong(0), c.getString(1), c.getInt(2),
                 c.getString(3), c.isNull(4) ? "" : c.getString(4), c.getString(5));
