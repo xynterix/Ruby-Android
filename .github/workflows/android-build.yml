@@ -61,10 +61,32 @@ jobs:
           test -n "$sdkmanager"
           "$sdkmanager" --install "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Configure persistent signing key for downloadable APK
+        if: github.event_name == 'workflow_dispatch' && inputs.apk_type == 'debug-download'
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RUBY_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RUBY_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RUBY_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RUBY_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_BASE64" || -z "$KEYSTORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "::error::Downloadable APKs require the persistent signing secrets: RUBY_ANDROID_KEYSTORE_BASE64, RUBY_ANDROID_KEYSTORE_PASSWORD, RUBY_ANDROID_KEY_ALIAS, and RUBY_ANDROID_KEY_PASSWORD."
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/ruby-android-signing.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          test -s "$keystore"
+          echo "RUBY_ANDROID_KEYSTORE_FILE=$keystore" >> "$GITHUB_ENV"
+
       - name: Build APK with increasing CI version
         shell: bash
         env:
           APK_TYPE: ${{ inputs.apk_type || 'debug' }}
+          RUBY_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.RUBY_ANDROID_KEYSTORE_PASSWORD }}
+          RUBY_ANDROID_KEY_ALIAS: ${{ secrets.RUBY_ANDROID_KEY_ALIAS }}
+          RUBY_ANDROID_KEY_PASSWORD: ${{ secrets.RUBY_ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           if [[ "$APK_TYPE" == "debug" || "$APK_TYPE" == "debug-download" ]]; then
@@ -154,7 +176,7 @@ jobs:
           title="${RELEASE_NAME:-Ruby Android Debug v$VERSION_NAME}"
           gh release create "$tag" dist/Ruby-Android-debug.apk dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" --title "$title" --prerelease \
-            --notes "Debug-signed test APK, version $VERSION_NAME, from commit $GITHUB_SHA. Not a production update."
+            --notes "Persistently signed debug APK, version $VERSION_NAME, from commit $GITHUB_SHA. Not a production update."
 
           release_url="https://github.com/${GH_REPO}/releases/tag/${tag}"
           apk_url="https://github.com/${GH_REPO}/releases/download/${tag}/Ruby-Android-debug.apk"
