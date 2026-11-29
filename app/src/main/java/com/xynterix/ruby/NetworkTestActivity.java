@@ -64,9 +64,13 @@ public class NetworkTestActivity extends AppCompatActivity {
     }
 
     private void saveResult(String query, NetworkClient.CheckResult result) {
+        // Only persist successful HTTP responses that are not API-level errors.
+        // Error responses remain visible to the user but never pollute saved results.
+        if (result == null || !result.isHttpSuccess()) return;
+
         ResultsDatabase db = new ResultsDatabase(getApplicationContext());
         try {
-            db.insertResult(query, result.statusCode, result.responseBody, result.error);
+            db.insertResult(query, result.statusCode, result.responseBody, "");
         } catch (Exception ignored) {
             // Keep showing the network result even if local persistence fails.
         } finally {
