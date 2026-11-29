@@ -18,6 +18,12 @@
     <string name="network_http_result">HTTP %1$d — elapsed %2$d ms</string>
     <string name="network_http_error">HTTP %1$d — %2$s — elapsed %3$d ms</string>
     <string name="settings_title">Configuration Settings</string>
+    <string name="appearance_section">Appearance</string>
+    <string name="theme_mode_label">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_mode_help">Follow your device appearance, or choose light or dark mode for Ruby.</string>
     <string name="target_section">Target and number range</string>
     <string name="target_section_hint">Configure the API endpoint. The single-record lookup uses the number entered on the Network / API screen; the saved range values do not start automated requests.</string>
     <string name="base_url_label">Base URL</string>
