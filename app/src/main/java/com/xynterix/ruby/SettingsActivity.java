@@ -1,6 +1,7 @@
 package com.xynterix.ruby;
 
 import android.os.Bundle;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +28,7 @@ public class SettingsActivity extends AppCompatActivity {
         batchSizeInput = findViewById(R.id.batchSizeInput);
 
         loadSettings();
+        setupThemeSelector();
 
         MaterialButton saveButton = findViewById(R.id.saveSettingsButton);
         saveButton.setOnClickListener(v -> saveSettings());
@@ -38,6 +40,30 @@ public class SettingsActivity extends AppCompatActivity {
             endNumberInput.setText(RubySettings.DEFAULT_END_NUMBER);
             delayInput.setText(RubySettings.DEFAULT_DELAY_SECONDS);
             batchSizeInput.setText(RubySettings.DEFAULT_BATCH_SIZE);
+        });
+    }
+
+
+    private void setupThemeSelector() {
+        RadioGroup group = findViewById(R.id.themeModeGroup);
+        String mode = RubyTheme.getSavedMode(this);
+        if (RubyTheme.MODE_LIGHT.equals(mode)) {
+            group.check(R.id.themeLight);
+        } else if (RubyTheme.MODE_DARK.equals(mode)) {
+            group.check(R.id.themeDark);
+        } else {
+            group.check(R.id.themeSystem);
+        }
+        group.setOnCheckedChangeListener((radioGroup, checkedId) -> {
+            String selected;
+            if (checkedId == R.id.themeLight) {
+                selected = RubyTheme.MODE_LIGHT;
+            } else if (checkedId == R.id.themeDark) {
+                selected = RubyTheme.MODE_DARK;
+            } else {
+                selected = RubyTheme.MODE_SYSTEM;
+            }
+            RubyTheme.setMode(this, selected);
         });
     }
 
