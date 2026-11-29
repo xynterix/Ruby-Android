@@ -185,7 +185,7 @@ public final class LocalJobsActivity extends AppCompatActivity {
             entry.setTextSize(14);
             entry.setPadding(12, 12, 12, 12);
             entry.setBackgroundColor(ContextCompat.getColor(this,
-                    job.id == selectedJobId ? R.color.colorBlueLight : R.color.colorWhite));
+                    job.id == selectedJobId ? R.color.colorBlueLight : R.color.colorSurface));
             LinearLayout.LayoutParams params = matchWrap();
             params.setMargins(0, 6, 0, 6);
             jobListView.addView(entry, params);
