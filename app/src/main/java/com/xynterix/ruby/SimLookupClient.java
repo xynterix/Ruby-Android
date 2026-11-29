@@ -59,10 +59,19 @@ public final class SimLookupClient {
                 error = "The server returned an empty response.";
             } else {
                 try {
-                    Object parsed = new JSONTokener(body).nextValue();
-                    if (!(parsed instanceof org.json.JSONObject)
+                    JSONTokener tokener = new JSONTokener(body);
+                    Object parsed = tokener.nextValue();
+                    if (tokener.nextClean() != 0) {
+                        error = "The response contains extra content after the JSON value.";
+                    } else if (!(parsed instanceof org.json.JSONObject)
                             && !(parsed instanceof org.json.JSONArray)) {
                         error = "The response is JSON, but it is neither an object nor an array.";
+                    } else if (parsed instanceof org.json.JSONObject) {
+                        org.json.JSONObject object = (org.json.JSONObject) parsed;
+                        if ("error".equalsIgnoreCase(object.optString("status", ""))) {
+                            error = object.optString("message",
+                                    object.optString("error", "The API reported an error."));
+                        }
                     }
                 } catch (Exception e) {
                     error = "The server response is not valid JSON.";
