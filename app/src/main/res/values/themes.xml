@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Infinity shared teal/amber palette, with Ruby-specific component styling. -->
-    <style name="Theme.Ruby.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.Ruby.DayNight" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
         <item name="colorOnPrimary">@color/colorWhite</item>
