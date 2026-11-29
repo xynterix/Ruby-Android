@@ -55,7 +55,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/test_connection"
-                    app:cornerRadius="12dp" /
+                    app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_network"
                 app:iconTint="@color/colorWhite"
                 app:iconGravity="textStart" />
@@ -90,7 +90,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/lookup_one"
-                    app:cornerRadius="12dp" /
+                    app:cornerRadius="12dp"
                 app:icon="@drawable/ic_action_search"
                 app:iconTint="@color/colorWhite"
                 app:iconGravity="textStart" />
