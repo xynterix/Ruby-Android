@@ -11,6 +11,9 @@
         android:name=".RubyApplication"
         android:theme="@style/Theme.Ruby.DayNight">
         <activity
+            android:name=".SavedDataActivity"
+            android:exported="false" />
+        <activity
             android:name=".LocalJobsActivity"
             android:exported="false" />
         <activity
