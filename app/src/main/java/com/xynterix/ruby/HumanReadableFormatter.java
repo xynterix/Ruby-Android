@@ -28,8 +28,8 @@ public final class HumanReadableFormatter {
         } catch (Exception e) {
             // Permit readable plain text, but never leak malformed JSON or markup into the UI.
             if (!trimmed.startsWith("{") && !trimmed.startsWith("[")
-                    && !trimmed.startsWith("\\"") && !trimmed.startsWith("<")) {
-                return trimmed.replace("\\r\\n", "\\n").replace('\\r', '\\n');
+                    && !trimmed.startsWith("\"") && !trimmed.startsWith("<")) {
+                return trimmed.replace("\r\n", "\n").replace('\r', '\n');
             }
             return "Response received, but its details could not be formatted.";
         }
