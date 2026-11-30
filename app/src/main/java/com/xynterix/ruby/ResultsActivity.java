@@ -161,7 +161,7 @@ public class ResultsActivity extends AppCompatActivity {
             Object parsed = new JSONTokener(raw).nextValue();
             appendHumanReadable(out, parsed, null, 0);
         } catch (Exception e) {
-            out.append("Response details\n").append(raw);
+            out.append("Response received, but its details could not be formatted.");
         }
         return out.toString().trim();
     }
