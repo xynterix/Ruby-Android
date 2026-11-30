@@ -85,7 +85,14 @@ public final class ResultsDatabase extends SQLiteOpenHelper {
     }
 
     public List<ResultRow> getRecent(int limit) {
-        return getPage("", 0, Math.max(1, Math.min(limit, 500)));
+        List<ResultRow> rows = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id,query_value,http_status,response_json,error,created_at " +
+                        "FROM results ORDER BY id DESC LIMIT ?",
+                new String[]{Integer.toString(Math.max(1, Math.min(limit, 500)))})) {
+            while (c.moveToNext()) rows.add(readRow(c));
+        }
+        return rows;
     }
 
     /** Returns a page of saved records, optionally searching identifier, response, and error text. */
