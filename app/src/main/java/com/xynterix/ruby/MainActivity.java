@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 
-/** Ruby launcher. Configuration and local result storage have dedicated screens. */
+/** Ruby launcher. Configuration and local data screens have dedicated entry points. */
 public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +25,10 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton resultsButton = findViewById(R.id.openResultsButton);
         resultsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ResultsActivity.class)));
+
+        MaterialButton savedDataButton = findViewById(R.id.openSavedDataButton);
+        savedDataButton.setOnClickListener(v ->
+                startActivity(new Intent(this, SavedDataActivity.class)));
 
         MaterialButton jobsButton = findViewById(R.id.openJobsButton);
         jobsButton.setOnClickListener(v ->
