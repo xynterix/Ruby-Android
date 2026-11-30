@@ -272,11 +272,12 @@ public final class LocalJobsActivity extends AppCompatActivity {
     }
 
     private MaterialButton button(String label, boolean primary) {
-        MaterialButton b = new MaterialButton(this);
+        MaterialButton b = primary
+                ? new MaterialButton(this)
+                : new MaterialButton(this, null,
+                        com.google.android.material.R.attr.materialButtonOutlinedStyle);
         b.setText(label);
         b.setCornerRadius(dp(12));
-        b.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
-        if (!primary) b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(color(R.color.colorSurface)));
         return b;
     }
 
