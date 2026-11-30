@@ -135,7 +135,6 @@ public class ResultsActivity extends AppCompatActivity {
 
         MaterialButton copy = new MaterialButton(this);
         copy.setText("Copy result");
-        copy.setIconResource(android.R.drawable.ic_menu_copy);
         copy.setOnClickListener(v -> copyText("Ruby result", formatted));
         LinearLayout.LayoutParams buttonParams = matchWrap();
         buttonParams.topMargin = dp(12);
