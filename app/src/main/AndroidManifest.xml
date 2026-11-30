@@ -17,6 +17,9 @@
             android:name=".NetworkTestActivity"
             android:exported="false" />
         <activity
+            android:name=".SavedDataActivity"
+            android:exported="false" />
+        <activity
             android:name=".ResultsActivity"
             android:exported="false" />
         <activity
