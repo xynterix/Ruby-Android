@@ -6,7 +6,7 @@
     <string name="open_results">Saved Results</string>
     <string name="open_network">Network / API Test</string>
     <string name="network_title">Network Diagnostics</string>
-    <string name="network_help">Test connectivity or submit one manually entered identifier using the query parameter. JSON responses are saved in SQLite. This screen does not process ranges or bulk lists.</string>
+    <string name="network_help">Test connectivity or submit one manually entered identifier. Successful responses are saved locally and displayed in a readable format. This screen does not process ranges or bulk lists.</string>
     <string name="test_connection">Test API connection</string>
     <string name="single_lookup_title">Single-record API lookup</string>
     <string name="lookup_number_label">Number / identifier (5–20 digits)</string>
