@@ -1,6 +1,10 @@
 package com.xynterix.ruby;
 
 import android.os.Bundle;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.widget.Toast;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +22,8 @@ public class NetworkTestActivity extends AppCompatActivity {
     private TextInputEditText numberInput;
     private MaterialButton testButton;
     private MaterialButton lookupButton;
+    private MaterialButton copyResultButton;
+    private String lastResultText = "";
     private boolean destroyed;
 
     @Override protected void onCreate(Bundle state) {
@@ -27,6 +33,9 @@ public class NetworkTestActivity extends AppCompatActivity {
         numberInput = findViewById(R.id.lookupNumberInput);
         testButton = findViewById(R.id.testConnectionButton);
         lookupButton = findViewById(R.id.lookupOneButton);
+        copyResultButton = findViewById(R.id.copyNetworkResultButton);
+        copyResultButton.setEnabled(false);
+        copyResultButton.setOnClickListener(v -> copyLastResult());
 
         MaterialToolbar toolbar = findViewById(R.id.networkToolbar);
         toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
@@ -79,9 +88,6 @@ public class NetworkTestActivity extends AppCompatActivity {
     }
 
     private void showResult(String label, NetworkClient.CheckResult result, int successString) {
-        String preview = result.responseBody;
-        if (preview.length() > 4000) preview = preview.substring(0, 4000);
-        final String shownResponse = preview;
         final String message;
         if (result.statusCode == 0) {
             message = getString(R.string.network_failed, result.error, result.elapsedMs);
@@ -91,12 +97,37 @@ public class NetworkTestActivity extends AppCompatActivity {
             message = getString(R.string.network_http_error, result.statusCode,
                     result.error, result.elapsedMs);
         }
+
+        StringBuilder formatted = new StringBuilder();
+        formatted.append(message).append("\n\nIdentifier: ").append(label);
+        if (!result.responseBody.trim().isEmpty()) {
+            formatted.append("\n\nResponse details\n")
+                    .append(HumanReadableFormatter.format(result.responseBody));
+        } else if (!result.error.isEmpty()) {
+            formatted.append("\n\nDetails: ").append(result.error);
+        } else {
+            formatted.append("\n\nNo response details were returned.");
+        }
+        lastResultText = formatted.toString();
+
         runOnUiThread(() -> {
             if (destroyed) return;
-            statusView.setText(message + "\n\nQuery: " + label
-                    + (shownResponse.isEmpty() ? "" : "\n\nJSON response preview:\n" + shownResponse));
+            statusView.setText(lastResultText);
+            copyResultButton.setEnabled(true);
             setBusy(false);
         });
+    }
+
+    private void copyLastResult() {
+        if (lastResultText.isEmpty()) return;
+        ClipboardManager clipboard =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            Toast.makeText(this, "Clipboard is unavailable.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText("Ruby API result", lastResultText));
+        Toast.makeText(this, "Formatted result copied.", Toast.LENGTH_SHORT).show();
     }
 
     private void setBusy(boolean busy) {
