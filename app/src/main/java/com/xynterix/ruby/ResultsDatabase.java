@@ -82,6 +82,47 @@ public final class ResultsDatabase extends SQLiteOpenHelper {
         return rows;
     }
 
+    /** Counts all records matching the optional search term. */
+    public long getCount(String filter) {
+        String term = normalizeFilter(filter);
+        if (term.isEmpty()) return getCount();
+        String pattern = "%" + term + "%";
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT COUNT(*) FROM results WHERE query_value LIKE ? " +
+                        "OR response_json LIKE ? OR COALESCE(error, '') LIKE ?",
+                new String[]{pattern, pattern, pattern})) {
+            return c.moveToFirst() ? c.getLong(0) : 0;
+        }
+    }
+
+    /** Returns a page of saved records, optionally searching identifier, response, and error text. */
+    public List<ResultRow> getPage(String filter, int offset, int limit) {
+        List<ResultRow> rows = new ArrayList<>();
+        String term = normalizeFilter(filter);
+        int safeOffset = Math.max(0, offset);
+        int safeLimit = Math.max(1, Math.min(limit, 100));
+        String sql = "SELECT id,query_value,http_status,response_json,error,created_at FROM results ";
+        String[] args;
+        if (term.isEmpty()) {
+            sql += "ORDER BY id DESC LIMIT ? OFFSET ?";
+            args = new String[]{Integer.toString(safeLimit), Integer.toString(safeOffset)};
+        } else {
+            String pattern = "%" + term + "%";
+            sql += "WHERE query_value LIKE ? OR response_json LIKE ? OR COALESCE(error, '') LIKE ? " +
+                    "ORDER BY id DESC LIMIT ? OFFSET ?";
+            args = new String[]{pattern, pattern, pattern,
+                    Integer.toString(safeLimit), Integer.toString(safeOffset)};
+        }
+        try (Cursor c = getReadableDatabase().rawQuery(sql, args)) {
+            while (c.moveToNext()) rows.add(readRow(c));
+        }
+        return rows;
+    }
+
+    private String normalizeFilter(String filter) {
+        return filter == null ? "" : filter.trim();
+    }
+
     public Cursor queryForExport() {
         return getReadableDatabase().rawQuery(
                 "SELECT query_value,http_status,error,created_at,response_json FROM results ORDER BY id ASC",
