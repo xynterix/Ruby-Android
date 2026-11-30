@@ -15,6 +15,9 @@ public final class HumanReadableFormatter {
     public static String format(String raw) {
         if (raw == null || raw.trim().isEmpty()) return "No response details were returned.";
         String trimmed = raw.trim();
+        if (trimmed.startsWith("<")) {
+            return "The server returned a web page instead of API response data.";
+        }
         try {
             JSONTokener tokener = new JSONTokener(trimmed);
             Object parsed = tokener.nextValue();
