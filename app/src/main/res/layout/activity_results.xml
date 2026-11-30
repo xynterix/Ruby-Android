@@ -75,7 +75,6 @@
                         android:enabled="false"
                         android:text="Copy all visible results"
                         app:cornerRadius="12dp"
-                        app:icon="@android:drawable/ic_menu_copy"
                         app:iconGravity="textStart" />
 
                     <com.google.android.material.button.MaterialButton
