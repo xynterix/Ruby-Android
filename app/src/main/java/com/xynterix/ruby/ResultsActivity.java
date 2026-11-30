@@ -21,10 +21,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.json.JSONTokener;
 
 import java.io.OutputStream;
 import java.util.ArrayList;
@@ -150,75 +146,10 @@ public class ResultsActivity extends AppCompatActivity {
     private String formatResult(ResultsDatabase.ResultRow row) {
         StringBuilder out = new StringBuilder();
         if (row.error != null && !row.error.trim().isEmpty()) {
-            out.append("Status\n").append("Request issue: ").append(row.error.trim()).append("\n\n");
+            out.append("Request issue: ").append(row.error.trim()).append("\n\n");
         }
-        String raw = row.responseJson == null ? "" : row.responseJson.trim();
-        if (raw.isEmpty() || "[]".equals(raw) || "null".equalsIgnoreCase(raw)) {
-            if (out.length() == 0) out.append("No response details were saved.");
-            return out.toString().trim();
-        }
-        try {
-            Object parsed = new JSONTokener(raw).nextValue();
-            appendHumanReadable(out, parsed, null, 0);
-        } catch (Exception e) {
-            out.append("Response received, but its details could not be formatted.");
-        }
+        out.append(HumanReadableFormatter.format(row.responseJson));
         return out.toString().trim();
-    }
-
-    private void appendHumanReadable(StringBuilder out, Object value, String key, int depth)
-            throws JSONException {
-        if (value instanceof JSONObject) {
-            JSONObject object = (JSONObject) value;
-            Iterator<String> keys = object.keys();
-            while (keys.hasNext()) {
-                String childKey = keys.next();
-                Object child = object.get(childKey);
-                if (child instanceof JSONObject || child instanceof JSONArray) {
-                    out.append(humanize(childKey)).append("\n");
-                    appendHumanReadable(out, child, childKey, depth + 1);
-                } else {
-                    out.append(humanize(childKey)).append(": ").append(displayValue(child)).append("\n");
-                }
-            }
-        } else if (value instanceof JSONArray) {
-            JSONArray array = (JSONArray) value;
-            if (array.length() == 0) {
-                out.append("No entries found.\n");
-            } else {
-                for (int i = 0; i < array.length(); i++) {
-                    Object child = array.get(i);
-                    if (array.length() > 1) out.append("Entry ").append(i + 1).append("\n");
-                    appendHumanReadable(out, child, key, depth + 1);
-                    if (i < array.length() - 1) out.append("\n");
-                }
-            }
-        } else {
-            if (key != null) out.append(humanize(key)).append(": ");
-            out.append(displayValue(value)).append("\n");
-        }
-    }
-
-    private String displayValue(Object value) {
-        if (value == null || value == JSONObject.NULL) return "Not provided";
-        if (value instanceof Boolean) return ((Boolean) value) ? "Yes" : "No";
-        String text = String.valueOf(value).trim();
-        if (text.isEmpty() || "null".equalsIgnoreCase(text)) return "Not provided";
-        return text;
-    }
-
-    private String humanize(String key) {
-        if (key == null || key.isEmpty()) return "Details";
-        String spaced = key.replaceAll("([a-z0-9])([A-Z])", "$1 $2")
-                .replace('_', ' ').replace('-', ' ').trim();
-        String[] words = spaced.split("\\s+");
-        StringBuilder result = new StringBuilder();
-        for (String word : words) {
-            if (result.length() > 0) result.append(' ');
-            if (word.length() <= 3 && word.equals(word.toUpperCase())) result.append(word);
-            else result.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
-        }
-        return result.toString();
     }
 
     private void copyAllResults() {
