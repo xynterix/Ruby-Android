@@ -116,7 +116,6 @@
                     android:enabled="false"
                     android:text="Copy formatted result"
                     app:cornerRadius="12dp"
-                    app:icon="@android:drawable/ic_menu_copy"
                     app:iconGravity="textStart" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
